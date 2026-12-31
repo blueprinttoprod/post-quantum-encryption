@@ -39,6 +39,35 @@ On Windows, activate the environment with:
 .venv\Scripts\Activate.ps1
 ```
 
+## Expected output
+
+The encrypted message changes on each run because the demo generates fresh
+cryptographic values. A successful run looks like this:
+
+```text
+=== Post-Quantum Cryptography Demo ===
+
+1. Generating ML-KEM-768 key pair...
+Public key generated: 1184 bytes
+Private key generated successfully
+
+2. Application B encapsulates a shared secret...
+KEM ciphertext generated: 1088 bytes
+
+3. Application A decapsulates the ciphertext...
+Shared secrets match: True
+
+4. Deriving AES-256 encryption keys...
+
+5. Encrypting message...
+Encrypted message: f21f2ce831e17934219f050eb8aa1e5e4e9d94c2cdd67d4c37a11ecac515ac043a85ff479348bbf46711efccc1e93d6c918fd6e5271cdc87deb0
+
+6. Decrypting message...
+Decrypted message: Hello! This is a post-quantum secure demo.
+
+=== DEMO COMPLETED SUCCESSFULLY ===
+```
+
 ## Troubleshooting
 
 If importing `cryptography` fails with an “incompatible architecture” error,
